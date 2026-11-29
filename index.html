@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice! Unified Media Player V1.4.100</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice! Unified Media Player V1.4.101</title><style>
 :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#e9f2fd;background:#0b1421}*{box-sizing:border-box}body{margin:0}header{background:#142a46;border-bottom:1px solid #42638a;padding:14px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}h1{font-size:20px;margin:0}header small{color:#b4c9e0}.shell{max-width:1050px;margin:18px auto;padding:0 14px}.panel{background:#17273b;border:1px solid #3b5471;border-radius:14px;padding:15px;margin-bottom:14px}.topline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.meta{color:#b9cbe0;font-size:13px;overflow-wrap:anywhere}.screen{height:min(48vw,370px);min-height:190px;background:#070e18;border:1px solid #3b5471;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-top:12px;position:relative}.screen video{width:100%;height:100%;object-fit:contain}.screen canvas{width:100%;height:100%;touch-action:none}.empty{color:#8fa8c2;text-align:center;padding:15px}.time{font-variant-numeric:tabular-nums;font-size:21px;font-weight:700;white-space:nowrap}.track{width:100%;accent-color:#78baf5;cursor:pointer;margin:14px 0}.group{margin:12px 0}.group h2{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:#a5c5e8;margin:0 0 8px}.buttons{display:flex;flex-wrap:wrap;gap:7px}.control{background:#263d58;border:1px solid #4b719b;border-radius:10px;color:#f5f9ff;min-width:69px;min-height:71px;padding:6px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;cursor:pointer;font:inherit}.control img{height:38px;width:38px;object-fit:contain}.control .glyph{height:38px;width:38px;display:grid;place-items:center;border-radius:8px;background:#102b4a;font-size:23px;font-weight:700}.control span:last-child{font-size:10px;max-width:84px}.control:hover{background:#345477}.control[aria-pressed=true]{outline:2px solid #77c7ff;background:#215076}.control:disabled{opacity:.4;cursor:not-allowed}.pill{border:1px solid #6a90b8;background:#244668;color:white;border-radius:8px;padding:9px 13px;cursor:pointer;font:inherit}input[type=file]{display:none}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.note{color:#c1d4e9;font-size:13px;line-height:1.5}.status{min-height:20px;color:#a5d8ff}.warning{color:#f9d6a2}.tag{background:#244464;border-radius:6px;padding:4px 8px;font-size:12px}.hidden{display:none!important}select{background:#203951;color:white;border:1px solid #6684a3;border-radius:7px;padding:8px}a{color:#9bd0ff}#drop.drag{outline:3px dashed #91caff} @media(max-width:550px){.shell{padding:0 8px;margin:8px auto}.panel{padding:10px}.screen{height:240px}.control{min-width:60px;min-height:65px}.time{font-size:17px}}
 
 /* V1.3.12 loop-centered zoom and edge-follow waveform navigation */
@@ -2470,7 +2470,7 @@ function ytTrim(direction,seconds){
 byId('controls').addEventListener('click',e=>{if(!document.body.classList.contains('youtube-mode'))return;const b=e.target.closest('[data-trim]');if(!b)return;e.stopImmediatePropagation();const a=b.dataset.trim;if(a==='toggle'){trimModeEnabled=!trimModeEnabled;document.body.classList.toggle('practice-trim-mode',trimModeEnabled);if(trimModeEnabled){const pref=(ytLastBoundary==='in'?ytIn:ytOut)!==null?ytLastBoundary:(ytIn!==null?'in':ytOut!==null?'out':null);ytTrimTarget=pref}else ytTrimTarget=null;ytRefresh();return}if(a==='in'||a==='out'){if((a==='in'?ytIn:ytOut)===null){ytStatus('Set the '+a.toUpperCase()+' marker before trimming');return}ytTrimTarget=a;ytLastBoundary=a;ytReveal(a==='in'?ytIn:ytOut);ytRefresh();return}if(a==='minus')ytTrim(-1,.1);if(a==='plus')ytTrim(1,.1);if(a==='minus-big')ytTrim(-1,1);if(a==='plus-big')ytTrim(1,1)},true);
 byId('zoom-toolbar').addEventListener('click',e=>{if(!document.body.classList.contains('youtube-mode'))return;const b=e.target.closest('[data-zoom]');if(!b)return;e.stopImmediatePropagation();const a=b.dataset.zoom;if(a==='fit-all'){ytZoom=1;ytView=0}else{ytZoom=Math.max(1,Math.min(Math.max(32,Math.ceil(ytDuration*360/Math.max(1,ytCanvas.clientWidth))),ytZoom*(a==='zoom-in'?2:.5)));ytCenter(ytTime())}ytDraw()},true);
 
-// V1.4.100: Precision Trim uses YouTube state exclusively in YouTube mode.
+// V1.4.101: Precision Trim uses YouTube state exclusively in YouTube mode.
 let ytPrecision=null;
 const ytPrecisionPanel=()=>byId('precision-jump-panel');
 const ytPrecisionMark=()=>ytPrecision?.selected==='in'?ytIn:ytOut;
@@ -2637,7 +2637,7 @@ function loadYoutube(raw){
   form.classList.add('hidden');
   return true;
 }
-// V1.4.100: navigation only; history records successful titled videos.
+// V1.4.101: navigation only; history records successful titled videos.
 const historyKey='practice.youtube.recent.v1';
 let recentYT=[];
 try{const data=JSON.parse(localStorage.getItem(historyKey)||'[]');if(Array.isArray(data))recentYT=data.filter(v=>v&&/^[a-zA-Z0-9_-]{11}$/.test(v.id)&&typeof v.title==='string'&&v.title.trim()).slice(0,20)}catch{}
@@ -2645,6 +2645,31 @@ function rememberYT(id,title){
  recentYT=[{id,title},...recentYT.filter(v=>v.id!==id)].slice(0,20);
  try{localStorage.setItem(historyKey,JSON.stringify(recentYT))}catch{ytDiag('Browser storage unavailable; recent videos retained for this session only')}
 }
+// Practice! Bookmark: explicit export and validated launch import; no engine changes.
+function mergeBookmark(raw){
+ if(raw.length>40000)throw Error('Bookmark data too large');
+ const data=JSON.parse(raw);
+ if(data.v!==1||!Array.isArray(data.videos)||data.videos.length>20)throw Error('Invalid Practice! Bookmark');
+ const seen=new Set(); const merged=[];
+ for(const v of [...data.videos,...recentYT]){
+  if(!v||typeof v.id!=='string'||!/^[a-zA-Z0-9_-]{11}$/.test(v.id)||typeof v.title!=='string'||!v.title.trim()||seen.has(v.id))continue;
+  seen.add(v.id);merged.push({id:v.id,title:v.title.slice(0,500)});
+ }
+ recentYT=merged.slice(0,20);try{localStorage.setItem(historyKey,JSON.stringify(recentYT))}catch{alert('History imported for this session only; browser storage unavailable.');}
+}
+function bookmarkExport(){
+ if(!recentYT.length){alert('Load a YouTube video first.');return;}
+ let base=location.href.split('#')[0];
+ if(!/^https?:/i.test(base)){base=prompt('Enter the hosted Practice! V1.4.101 address accessible on both devices. A local file address will not work on your phone.','https://');if(!base)return;}
+ let url;try{url=new URL(base);if(!/^https?:$/.test(url.protocol))throw Error();}catch{alert('Use a valid hosted HTTP or HTTPS address.');return;}
+ url.hash='practice-bookmark='+encodeURIComponent(JSON.stringify({v:1,videos:recentYT.map(v=>({id:v.id,title:v.title.slice(0,500)}))}));
+ prompt('Copy this address into a Chrome bookmark named Practice! Bookmark. Enable bookmark sync and open it on your other device. Update the bookmark manually after history changes.',url.href);
+}
+const bookmarkHash=location.hash.slice(1);
+if(bookmarkHash.startsWith('practice-bookmark=')){
+ try{mergeBookmark(decodeURIComponent(bookmarkHash.slice('practice-bookmark='.length)));try{history.replaceState(null,'',location.pathname+location.search)}catch{};setTimeout(()=>alert('Practice! Bookmark history imported.'),0);}catch(e){setTimeout(()=>alert('Practice! Bookmark could not be imported: '+e.message),0);}
+}
+
 function mountYTQuick(){
  const top=document.querySelector('.practice-player-top .text-menu-bar');if(!top||document.getElementById('yt-quick'))return;
  const wrap=document.createElement('div');wrap.id='yt-quick';
@@ -2653,7 +2678,7 @@ function mountYTQuick(){
  const menu=document.createElement('div');menu.id='yt-quick-menu';menu.hidden=true;
  const close=()=>{menu.hidden=true;toggle.setAttribute('aria-expanded','false')};
  const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;menu.append(b);return b};
- toggle.onclick=()=>{if(!menu.hidden){close();return}menu.replaceChildren();button('Load New URL',()=>{close();if(form.classList.contains('hidden'))field.value='';form.classList.remove('hidden');field.focus()});if(!form.classList.contains('hidden'))button('Load pasted URL',()=>{close();form.requestSubmit()});const label=document.createElement('div');label.className='yt-recent-label';label.textContent='Load Previous';menu.append(label);if(!recentYT.length){const empty=document.createElement('div');empty.className='yt-recent-label';empty.textContent='No recent videos yet';menu.append(empty)}for(const v of recentYT)button(v.title,()=>{close();loadYoutube('https://www.youtube.com/watch?v='+v.id)});menu.hidden=false;toggle.setAttribute('aria-expanded','true')};
+ toggle.onclick=()=>{if(!menu.hidden){close();return}menu.replaceChildren();button('Load New URL',()=>{close();if(form.classList.contains('hidden'))field.value='';form.classList.remove('hidden');field.focus()});if(!form.classList.contains('hidden'))button('Load pasted URL',()=>{close();form.requestSubmit()});button('Practice! Bookmark — Export',()=>{close();bookmarkExport()});const label=document.createElement('div');label.className='yt-recent-label';label.textContent='Load Previous';menu.append(label);if(!recentYT.length){const empty=document.createElement('div');empty.className='yt-recent-label';empty.textContent='No recent videos yet';menu.append(empty)}for(const v of recentYT)button(v.title,()=>{close();loadYoutube('https://www.youtube.com/watch?v='+v.id)});menu.hidden=false;toggle.setAttribute('aria-expanded','true')};
  wrap.append(toggle,menu);top.append(wrap);
  const entryClose=byId('youtube-entry-close');wrap.append(entryClose);
  const syncEntryClose=()=>{const hidden=form.classList.contains('hidden');close();entryClose.hidden=hidden;if(hidden){if(wrap.parentNode!==top)top.append(wrap)}else if(wrap.parentNode!==form)form.prepend(wrap)};
@@ -2720,7 +2745,7 @@ html,body,body:not(.foundation-diagnostics),body:not(.foundation-diagnostics) .s
 d.append(sum);const list=document.createElement('div');list.className='text-menu-list';for(const [label,selector] of items){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{d.open=false;if(selector){const target=document.querySelector(selector);if(target&&!target.disabled)target.click();}else act('help');};list.append(b);}
 if(name==='Help'){
   const version=document.createElement('small');
-  version.textContent='V1.4.100';
+  version.textContent='V1.4.101';
   version.style.cssText='display:block;text-align:center;font:600 10px/1.2 system-ui;white-space:nowrap';
   list.append(version);
 }
